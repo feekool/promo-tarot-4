@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a2b4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Feekool Tarot Academy — Обучайте таро на своей платформе</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8f9fc;
+            --bg-card: #ffffff;
+            --primary: #1a2b4c;
+            --primary-light: #2d4a7a;
+            --accent: #6b7b9e;
+            --accent-soft: #c4d0e8;
+            --highlight: #8a9bc5;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: rgba(138, 155, 197, 0.25);
+            --shadow-soft: 0 4px 20px rgba(26, 43, 76, 0.06);
+            --shadow-hover: 0 8px 32px rgba(26, 43, 76, 0.12);
+            --gradient-cool: linear-gradient(135deg, #1a2b4c 0%, #2d4a7a 100%);
+            --gradient-accent: linear-gradient(135deg, #6b7b9e 0%, #8a9bc5 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: clamp(14px, 1.8vw, 16px);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(107, 123, 158, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 85% 15%, rgba(138, 155, 197, 0.15) 0%, transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 24px);
+            position: relative;
+        }
+
+        /* ========== HEADER ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(14px, 2.5vw, 20px) 0;
+            position: sticky;
+            top: 0;
+            background: rgba(248, 249, 252, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: var(--gradient-cool);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .logo-text strong {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: clamp(10px, 2.5vw, 12px) clamp(18px, 4vw, 26px);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            min-height: 44px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-cool);
+            color: white;
+            box-shadow: 0 4px 14px rgba(26, 43, 76, 0.25);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26, 43, 76, 0.35); }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 4px 14px rgba(107, 123, 158, 0.25);
+        }
+        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(107, 123, 158, 0.35); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--highlight);
+            color: var(--primary);
+        }
+        .btn-outline:hover { background: var(--bg-main); border-color: var(--primary); transform: translateY(-2px); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        .btn-ghost:hover { background: white; border-color: var(--highlight); color: var(--primary); }
+
+        .btn-full { width: 100%; max-width: 320px; }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: clamp(60px, 12vw, 100px) 0 clamp(40px, 8vw, 60px);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(138, 155, 197, 0.15);
+            border: 1px solid var(--highlight);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: clamp(20px, 4vw, 28px);
+        }
+
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(2rem, 7vw, 3.4rem);
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: clamp(18px, 4vw, 28px);
+            color: var(--text-primary);
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary-light);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3.2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto clamp(28px, 5vw, 36px);
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: clamp(32px, 6vw, 48px);
+        }
+
+        .hero-proof {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 36px);
+            padding-top: clamp(24px, 5vw, 32px);
+            border-top: 1px solid var(--border);
+        }
+
+        .proof-item {
+            text-align: center;
+        }
+
+        .proof-value {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .proof-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section { padding: clamp(60px, 12vw, 100px) 0; }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto clamp(40px, 8vw, 56px);
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            background: rgba(107, 123, 158, 0.12);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            font-weight: 600;
+            margin-bottom: clamp(14px, 3vw, 20px);
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            line-height: 1.7;
+        }
+
+        /* ========== CARDS ========== */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(20px, 4vw, 28px); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 4vw, 28px); }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(16px, 3vw, 24px); }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: clamp(22px, 5vw, 28px) clamp(18px, 4vw, 24px);
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--highlight);
+        }
+
+        .card-icon { font-size: clamp(1.6rem, 5vw, 2rem); margin-bottom: 14px; }
+
+        .card h3 {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: gap 0.2s ease;
+        }
+        .card-link:hover { gap: 10px; }
+
+        /* ========== FORMATS ========== */
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: clamp(18px, 3vw, 24px);
+        }
+
+        .format-card {
+            background: linear-gradient(135deg, rgba(26, 43, 76, 0.04), rgba(138, 155, 197, 0.08));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: clamp(20px, 4vw, 24px);
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .format-card:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .format-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .format-card h4 { font-weight: 600; margin-bottom: 6px; color: var(--text-primary); }
+        .format-card p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; }
+
+        /* ========== STEPS ========== */
+        .steps-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(28px, 5vw, 40px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .steps-list {
+            counter-reset: step;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(24px, 5vw, 32px);
+        }
+
+        .step {
+            display: flex;
+            gap: clamp(16px, 3vw, 22px);
+            align-items: flex-start;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 44px; height: 44px;
+            background: var(--gradient-cool);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .step h4 {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .step a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .step a:hover { text-decoration: underline; }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            background: linear-gradient(135deg, rgba(138, 155, 197, 0.08), rgba(248, 249, 252, 0.9));
+            border-radius: 20px;
+            padding: clamp(24px, 5vw, 36px);
+            border: 1px solid var(--border);
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 16px;
+            padding: clamp(20px, 4vw, 24px);
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+        .testimonial:last-child { margin-bottom: 0; }
+
+        .testimonial-quote {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .testimonial-quote::before {
+            content: """;
+            position: absolute;
+            left: 0; top: -6px;
+            font-size: 2.8rem;
+            color: var(--highlight);
+            opacity: 0.4;
+            font-family: serif;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--gradient-cool);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .author strong { display: block; font-weight: 600; color: var(--text-primary); }
+        .author span { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* ========== CTA ========== */
+        .cta-box {
+            background: var(--gradient-cool);
+            border-radius: 22px;
+            padding: clamp(40px, 8vw, 60px) clamp(24px, 5vw, 36px);
+            text-align: center;
+            color: white;
+            margin: clamp(40px, 8vw, 60px) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: "";
+            position: absolute;
+            top: -40%; left: -40%;
+            width: 180%; height: 180%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: breathe 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .cta-box h2 {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            font-weight: 600;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .cta-box p {
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            max-width: 680px;
+            margin: 0 auto 28px;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cta-box .btn-outline {
+            border-color: white;
+            color: white;
+        }
+        .cta-box .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: clamp(40px, 8vw, 56px) 0 clamp(24px, 5vw, 32px);
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(16px, 3vw, 24px);
+            margin: clamp(20px, 4vw, 28px) 0;
+        }
+        .footer-links a { color: var(--text-secondary); transition: color 0.2s ease; }
+        .footer-links a:hover { color: var(--primary); }
+
+        /* ========== MOBILE CTA ========== */
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: clamp(14px, 3vw, 20px);
+            left: clamp(14px, 3vw, 20px);
+            right: clamp(14px, 3vw, 20px);
+            z-index: 999;
+            padding: 10px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-hover);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .mobile-cta .btn { width: 100%; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 12px; text-align: center; }
+            .nav-links { justify-content: center; }
+            .hero-actions, .cta-actions { flex-direction: column; align-items: center; }
+            .hero-actions .btn, .cta-actions .btn { width: 100%; max-width: 300px; }
+            .step { flex-direction: column; align-items: center; text-align: center; }
+            .footer-links { flex-direction: column; gap: 10px; }
+        }
+
+        @media (max-width: 768px) { .mobile-cta { display: block; } .hide-mobile { display: none; } }
+        @media (min-width: 769px) { .show-mobile { display: none; } }
+
+        /* Accessibility & Reduced Motion */
+        .btn:focus, a:focus { outline: 2px solid var(--highlight); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+
+        .text-center { text-align: center; }
+        .mt-32 { margin-top: 32px; }
+        .mb-24 { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <nav class="navbar" aria-label="Навигация">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌙</div>
+                <div class="logo-text">
+                    <strong>Feekool Academy</strong>
+                    <span>платформа для обучения таро</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="https://feekool.github.io/tarot-school" target="_blank" class="btn btn-ghost hide-mobile">👁️ Демо</a>
+                <a href="#contact" class="btn btn-primary">✉️ Начать</a>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-badge">📖 Платформа для преподавателей таро</div>
+            
+            <h1 id="hero-title">
+                Обучайте таро на <span class="highlight">своей платформе</span><br>без серверов и кода
+            </h1>
+            
+            <p>
+                Feekool создан для тарологов-наставников. Создавайте курсы, 
+                стройте живое сообщество учеников и управляйте обучением 
+                в одном пространстве под вашим брендом.
+            </p>
+            
+            <div class="hero-actions">
+                <a href="https://feekool.github.io/tarot-school" target="_blank" class="btn btn-primary btn-full">
+                    👁️ Смотреть демо школы
+                </a>
+                <a href="#setup" class="btn btn-outline btn-full">
+                    📦 Установить бесплатно
+                </a>
+            </div>
+            
+            <div class="hero-proof">
+                <div class="proof-item">
+                    <div class="proof-value">0 строк кода</div>
+                    <div class="proof-label">запуск через GitHub Pages</div>
+                </div>
+                <div class="proof-item">
+                    <div class="proof-value">∞ масштаба</div>
+                    <div class="proof-label">от блога до академии</div>
+                </div>
+                <div class="proof-item">
+                    <div class="proof-value">100% контроль</div>
+                    <div class="proof-label">ваши данные и ученики</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE -->
+        <section class="section" aria-labelledby="why-title">
+            <div class="section-header">
+                <span class="section-tag">Для преподавателей</span>
+                <h2 id="why-title" class="section-title">Почему тарологи-наставники выбирают Feekool</h2>
+                <p class="section-desc">
+                    Инструмент, который берёт на себя техническую часть, 
+                    чтобы вы могли сосредоточиться на преподавании и развитии учеников.
+                </p>
+            </div>
+            
+            <div class="grid-2">
+                <article class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Структурированные программы</h3>
+                    <p>Модули, уроки, материалы для скачивания, домашние задания. Выстраивайте путь от новичка до практика в логичной последовательности.</p>
+                    <a href="https://feekool.github.io/tarot-school" target="_blank" class="card-link">Пример структуры →</a>
+                </article>
+                
+                <article class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Живое комьюнити</h3>
+                    <p>Форум для обсуждений, разбор раскладов, вопросы наставнику. Ученики не теряются в чатах — всё в одном месте с историей и поиском.</p>
+                    <a href="https://feekool.github.io/tarot-school" target="_blank" class="card-link">Демо сообщества →</a>
+                </article>
+                
+                <article class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Автоматизация доступа</h3>
+                    <p>Настройте правила: после оплаты открывается раздел, по завершении курса выдаётся сертификат. Экономьте часы на рутине.</p>
+                    <a href="https://feekool.github.io/tarot-school" target="_blank" class="card-link">Как настроить →</a>
+                </article>
+                
+                <article class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Отслеживание прогресса</h3>
+                    <p>Видите, кто прошёл уроки, кто сдал ДЗ, кто нуждается в поддержке. Прозрачная статистика без сложных CRM-систем.</p>
+                    <a href="https://feekool.github.io/tarot-school" target="_blank" class="card-link">Система аналитики →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- FORMATS -->
+        <section class="section" aria-labelledby="formats-title">
+            <div class="section-header">
+                <span class="section-tag">Форматы обучения</span>
+                <h2 id="formats-title" class="section-title">Одна платформа — любые форматы преподавания</h2>
+                <p class="section-desc">
+                    Адаптируйте Feekool под ваш стиль обучения и аудиторию.
+                </p>
+            </div>
+            
+            <div class="format-grid">
+                <div class="format-card">
+                    <div class="format-icon">🌱</div>
+                    <h4>Базовый курс</h4>
+                    <p>22 Аркана, символистика, первые расклады</p>
+                </div>
+                <div class="format-card">
+                    <div class="format-icon">🔮</div>
+                    <h4>Углублённая практика</h4>
+                    <p>Интуитивные чтения, сложные расклады, работа с клиентами</p>
+                </div>
+                <div class="format-card">
+                    <div class="format-icon">👥</div>
+                    <h4>Мастермайнд</h4>
+                    <p>Супервизия, разбор кейсов, профессиональное сообщество</p>
+                </div>
+                <div class="format-card">
+                    <div class="format-icon">📅</div>
+                    <h4>Клуб по подписке</h4>
+                    <p>Ежемесячные вебинары, новые материалы, эксклюзивные разборы</p>
+                </div>
+            </div>
+            
+            <p class="text-center mt-32" style="color: var(--text-secondary);">
+                🎨 Нужен уникальный дизайн под вашу колоду или бренд? 
+                <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank">Закажите кастомизацию</a> — адаптируем платформу под ваш стиль.
+            </p>
+        </section>
+
+        <!-- SETUP STEPS -->
+        <section class="section" id="setup" aria-labelledby="setup-title">
+            <div class="section-header">
+                <span class="section-tag">Быстрый старт</span>
+                <h2 id="setup-title" class="section-title">Запуск школы за 4 простых шага</h2>
+                <p class="section-desc">
+                    Техническая часть настроена за вас. Осталось добавить контент и пригласить учеников.
+                </p>
+            </div>
+            
+            <div class="steps-wrapper">
+                <ol class="steps-list">
+                    <li class="step">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h4>Регистрация на GitHub</h4>
+                            <p>Создайте бесплатный аккаунт на <a href="https://github.com" target="_blank">github.com</a>. Это займёт 1–2 минуты.</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h4>Клонирование шаблона Feekool</h4>
+                            <p>Перейдите по ссылке <a href="https://github.com/feekool/feekool.github.io" target="_blank">github.com/feekool/feekool.github.io</a> и нажмите "Use this template".</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h4>Настройка платформы</h4>
+                            <p>Добавьте название, логотип, цвета. Создайте разделы: "Введение", "Практика", "Форум учеников".</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-num">4</div>
+                        <div>
+                            <h4>Публикация и приём учеников</h4>
+                            <p>Включите GitHub Pages в настройках. Через 1–2 минуты ваша школа доступна по ссылке. Делитесь ею и начинайте обучать.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section" aria-labelledby="testimonials-title">
+            <div class="section-header">
+                <span class="section-tag">Опыт преподавателей</span>
+                <h2 id="testimonials-title" class="section-title">Что говорят наставники</h2>
+                <p class="section-desc">
+                    Тарологи, которые уже используют Feekool для преподавания и развития своих учеников.
+                </p>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        Наконец-то я могу давать структуру своим курсам без хаоса в мессенджерах. 
+                        Ученики видят историю обсуждений, задают вопросы в тематических ветках, 
+                        а я отвечаю в удобное время. Качество обучения выросло в разы.
+                    </p>
+                    <div class="author">
+                        <div class="author-avatar">В</div>
+                        <div>
+                            <strong>Виктория Л.</strong>
+                            <span>Преподаватель таро, 4 года опыта</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        Загрузила материалы, настроила доступы, запустила. 
+                        Ученики в восторге от того, что всё в одном месте: уроки, ДЗ, форум, сертификаты. 
+                        А я получаю прозрачную картину прогресса группы.
+                    </p>
+                    <div class="author">
+                        <div class="author-avatar">Е</div>
+                        <div>
+                            <strong>Елена Р.</strong>
+                            <span>Основатель онлайн-академии "Арканы"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        Раньше тратила выходные на сбор материалов и ответы в десяти чатах. 
+                        Теперь автоматизировала 70% рутины. Платформа работает стабильно, 
+                        а поддержка отвечает быстро и по делу.
+                    </p>
+                    <div class="author">
+                        <div class="author-avatar">А</div>
+                        <div>
+                            <strong>Анна К.</strong>
+                            <span>Таролог-супервизор</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-box" id="contact" aria-labelledby="cta-title">
+            <h2 id="cta-title">Готовы запустить свою школу таро?</h2>
+            <p>
+                Присоединяйтесь к преподавателям, которые уже обучают на Feekool. 
+                Базовая версия бесплатна, установка занимает минуты, 
+                а поддержка помогает настроить платформу под ваши задачи.
+            </p>
+            <div class="cta-actions">
+                <a href="https://feekool.github.io/tarot-school" target="_blank" class="btn btn-accent">
+                    👁️ Открыть демо-школу
+                </a>
+                <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank" class="btn btn-outline">
+                    💬 Получить консультацию
+                </a>
+            </div>
+        </section>
+
+        <!-- FINAL LINKS -->
+        <div style="text-align: center; padding: clamp(32px, 6vw, 48px) 0; border-top: 1px solid var(--border);">
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 1.05rem;">
+                Ваша экспертиза заслуживает профессионального пространства
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
+                <a href="https://feekool.github.io/tarot-school" target="_blank" class="btn btn-primary">📖 Демо школы</a>
+                <a href="https://feekool.github.io/tarot-community" target="_blank" class="btn btn-outline">💬 Демо форума</a>
+                <a href="https://github.com/feekool/feekool.github.io" target="_blank" class="btn btn-ghost">🐙 GitHub</a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                © Feekool Tarot Academy — платформа для обучения таро на GitHub Pages.<br>
+                Создавайте курсы, стройте сообщество, развивайте практику — без технических ограничений.
+            </p>
+            
+            <div class="footer-links">
+                <a href="https://feekool.github.io/tarot-school" target="_blank">👁️ Демо</a>
+                <a href="https://github.com/feekool/feekool.github.io" target="_blank">🐙 GitHub</a>
+                <a href="https://github.com/feekool/feekool.github.io/issues" target="_blank">💬 Поддержка</a>
+                <a href="#setup">📚 Инструкция</a>
+            </div>
+            
+            <p style="margin-top: 16px;">
+                🌊 <strong>Открытый код. Бесплатная база. Полный контроль.</strong><br>
+                Платформа растёт вместе с вашей школой.
+            </p>
+            
+            <p style="margin-top: 16px;">
+                <a href="https://feekool.github.io/tarot-school" target="_blank" style="font-size: 1rem;">
+                    ✨ Запустить свою академию сегодня
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- MOBILE CTA -->
+    <div class="mobile-cta" role="navigation" aria-label="Быстрый доступ">
+        <a href="https://feekool.github.io/tarot-school" target="_blank" class="btn btn-primary">
+            📖 Открыть демо школы
+        </a>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile CTA scroll behavior
+            const mobileCta = document.querySelector('.mobile-cta');
+            if (mobileCta) {
+                let lastScroll = 0, visible = false;
+                window.addEventListener('scroll', () => {
+                    const current = window.scrollY;
+                    if (current > 400 && current > lastScroll && !visible) {
+                        mobileCta.style.transform = 'translateY(0)';
+                        mobileCta.style.opacity = '1';
+                        visible = true;
+                    } else if (current < 150 && visible) {
+                        mobileCta.style.transform = 'translateY(100px)';
+                        mobileCta.style.opacity = '0';
+                        visible = false;
+                    }
+                    lastScroll = current;
+                }, { passive: true });
+            }
+
+            // Intersection observer for fade-in
+            const elements = document.querySelectorAll('.card, .format-card, .testimonial, .steps-wrapper');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(16px)';
+                el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Feekool Tarot Academy",
+      "description": "Платформа для создания онлайн-школ таро на GitHub Pages. Курсы, комьюнити учеников, автоматизация обучения — без серверов и кода",
+      "url": "https://feekool.github.io/tarot-school",
+      "keywords": "обучение таро, курсы таро, школа таро, онлайн обучение, платформа для преподавателей, feekool, форум для учеников"
+    }
+    </script>
+</body>
+</html>
